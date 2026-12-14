@@ -119,6 +119,8 @@ class Numbering(object):
             return self._to_numbering_level(abstract_num.levels.get(level))
         else:
             style = self._styles.find_numbering_style_by_id(abstract_num.num_style_link)
+            if style is None:
+                return None
             return self._find_level_with_seen_num_ids(style.num_id, level, seen_num_ids=seen_num_ids)
 
     def find_level_by_paragraph_style_id(self, style_id):
